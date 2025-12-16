@@ -1,0 +1,11 @@
+snort -W
+snort –i 4 –c C:\Snort\etc\snort.conf
+snort –i 4 –c C:\Snort\etc\snort.conf –A console
+-----------------------------------------
+alert tcp any any -> any any (msg: "SYN attack"; flags: S,12; sid: 10000005;)
+alert udp any any -> 192.168.43.160 any (msg: "UDP Scan"; sid: 10001;rev: 1;) 
+alert icmp any any -> 192.168.43.160 any (msg: "PING Scan"; dsize:0;sid:10002; rev: 1;) 
+alert tcp any any -> $HOME_NET any (msg: "FIN Scan"; flags: F; sid: 10003;rev: 1;) 
+alert tcp any any -> $HOME_NET any (msg: "NULL Scan"; flags: 0; sid: 10004;rev: 1;)
+alert tcp 192.168.43.160 any -> $HOME_NET 22 (msg: "XMAS Scan"; flags: FPU; sid: 10005;rev: 1;) 
+alert tcp 192.168.43.160 any -> 192.168.43.160 any (msg: "TCP Scan"; flags: S,12; sid: 10006;rev: 1;)
